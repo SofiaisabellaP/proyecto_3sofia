@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pink Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <input type="radio" name="menu-tabs" id="tab-canciones" checked hidden>
+    <input type="radio" name="menu-tabs" id="tab-fav" hidden>
+    <input type="radio" name="menu-tabs" id="tab-buscar" hidden>
+
+    <input type="checkbox" id="ctrl-minimize" hidden>
+
+    <input type="radio" name="track-select" id="t1" checked hidden>
+    <input type="radio" name="track-select" id="t2" hidden><input type="radio" name="track-select" id="t3" hidden>
+    <input type="radio" name="track-select" id="t4" hidden><input type="radio" name="track-select" id="t5" hidden>
+    <input type="radio" name="track-select" id="t6" hidden><input type="radio" name="track-select" id="t7" hidden>
+    <input type="radio" name="track-select" id="t8" hidden><input type="radio" name="track-select" id="t9" hidden>
+    <input type="radio" name="track-select" id="t10" hidden><input type="radio" name="track-select" id="t11" hidden>
+    <input type="radio" name="track-select" id="t12" hidden><input type="radio" name="track-select" id="t13" hidden>
+    <input type="radio" name="track-select" id="t14" hidden><input type="radio" name="track-select" id="t15" hidden>
+    <input type="radio" name="track-select" id="t16" hidden><input type="radio" name="track-select" id="t17" hidden>
+    <input type="radio" name="track-select" id="t18" hidden><input type="radio" name="track-select" id="t19" hidden>
+    <input type="radio" name="track-select" id="t20" hidden><input type="radio" name="track-select" id="t21" hidden>
+    <input type="radio" name="track-select" id="t22" hidden><input type="radio" name="track-select" id="t23" hidden>
+    <input type="radio" name="track-select" id="t24" hidden><input type="radio" name="track-select" id="t25" hidden>
+    <input type="radio" name="track-select" id="t26" hidden><input type="radio" name="track-select" id="t27" hidden>
+    <input type="radio" name="track-select" id="t28" hidden><input type="radio" name="track-select" id="t29" hidden>
+    <input type="radio" name="track-select" id="t30" hidden>
+
+    <input type="radio" name="track-select" id="tf1" hidden><input type="radio" name="track-select" id="tf2" hidden>
+    <input type="radio" name="track-select" id="tf3" hidden><input type="radio" name="track-select" id="tf4" hidden>
+    <input type="radio" name="track-select" id="tf5" hidden><input type="radio" name="track-select" id="tf6" hidden>
+    <input type="radio" name="track-select" id="tf7" hidden><input type="radio" name="track-select" id="tf8" hidden>
+    <input type="radio" name="track-select" id="tf9" hidden><input type="radio" name="track-select" id="tf10" hidden>
+    <input type="radio" name="track-select" id="tf11" hidden><input type="radio" name="track-select" id="tf12" hidden>
+    <input type="radio" name="track-select" id="tf13" hidden><input type="radio" name="track-select" id="tf14" hidden>
+    <input type="radio" name="track-select" id="tf15" hidden><input type="radio" name="track-select" id="tf16" hidden>
+    <input type="radio" name="track-select" id="tf17" hidden><input type="radio" name="track-select" id="tf18" hidden>
+    <input type="radio" name="track-select" id="tf19" hidden><input type="radio" name="track-select" id="tf20" hidden>
+
+
+    <div class="app-container">
+        
+        <header class="app-header">
+            <h2>¿Qué quieres escuchar hoy?</h2>
+        </header>
+
+        <aside class="sidebar-left">
+            <div class="brand">🌸 PinkVibe</div>
+            <nav class="nav-menu">
+                <label for="tab-canciones" class="nav-btn btn-canciones">🎶 Canciones</label>
+                <label for="tab-fav" class="nav-btn btn-fav">💖 Canciones Fav</label>
+                <label for="tab-buscar" class="nav-btn btn-buscar">🔍 Buscar</label>
+            </nav>
+        </aside>
+
+        <main class="main-workspace">
+            
+            <div class="player-box">
+                <label for="ctrl-minimize" class="minimize-arrow">▼</label>
+                
+                <div class="player-content">
+                    <div class="cover-art">
+                        <img class="img-track i-luar" src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e" alt="Luar Cover">
+                        <img class="img-track i-roa" src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55" alt="Roa Cover">
+                        <img class="img-track i-omar" src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c" alt="Omar Cover">
+                    </div>
+                    
+                    <div class="track-meta">
+                        <h3 class="meta-title">Selecciona un tema</h3>
+                        <p class="meta-artist">Luar, Roa, Omar Courtz</p>
+                    </div>
+
+                    <div class="playback-controls">
+                        <button class="player-btn">⏮</button>
+                        <button class="player-btn play-main">⏸</button>
+                        <button class="player-btn">⏭</button>
+                        <button class="player-btn repeat-btn">🔁</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="artists-section">
+                <h3 class="section-title-neon">Artistas Sugeridos</h3>
+                <div class="artists-grid">
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb3da429219abf51795b77870a"><p>Luar La L</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb98f3c754d5cb7264858b99d1"><p>Roa</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eba4fc68cb47afba940e8e9e1c"><p>Omar Courtz</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb798c8be0abeb88118da3a23a"><p>Anuel AA</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb9bb540e11833e2bf65d83c92"><p>Bad Bunny</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5ebed3b2284c42a2e873467f34c"><p>Myke Towers</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb006ec143da3e1b73e5138f65"><p>Feid</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb7308fa9df36df52b071720f7"><p>Rauw Alejandro</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5eb8ae7f2aaa98131a56e2d19b4"><p>Eladio Carrión</p></div>
+                    <div class="artist-card"><img src="https://i.scdn.co/image/ab6761610000e5ebc36171325997f740db34ff3d"><p>Bryant Myers</p></div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-right">
+            
+            <div class="panel-content list-normal">
+                <h3>Lista de Reproducción (30)</h3>
+                <div class="scrollable-container">
+                    <label for="t1" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Caile</h4><p>Luar La L</p></div></label>
+                    <label for="t2" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Teléfono Cerrado</h4><p>Luar La L</p></div></label>
+                    <label for="t3" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Loba</h4><p>Luar La L</p></div></label>
+                    <label for="t4" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Me Compre Un Full</h4><p>Luar La L</p></div></label>
+                    <label for="t5" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Side B</h4><p>Luar La L</p></div></label>
+                    <label for="t6" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>La Carta</h4><p>Luar La L</p></div></label>
+                    <label for="t7" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Ganga</h4><p>Luar La L</p></div></label>
+                    <label for="t8" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Subimos de Rango</h4><p>Luar La L</p></div></label>
+                    <label for="t9" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Por Ti</h4><p>Luar La L</p></div></label>
+                    <label for="t10" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Sigo Invicto</h4><p>Luar La L</p></div></label>
+
+                    <label for="t11" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Jet Privado</h4><p>Roa</p></div></label>
+                    <label for="t12" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>De Alta</h4><p>Roa</p></div></label>
+                    <label for="t13" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Señales</h4><p>Roa</p></div></label>
+                    <label for="t14" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Uva</h4><p>Roa</p></div></label>
+                    <label for="t15" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Check</h4><p>Roa</p></div></label>
+                    <label for="t16" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Baby</h4><p>Roa</p></div></label>
+                    <label for="t17" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Screenshot</h4><p>Roa</p></div></label>
+                    <label for="t18" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Dior</h4><p>Roa</p></div></label>
+                    <label for="t19" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>París</h4><p>Roa</p></div></label>
+                    <label for="t20" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>VIP</h4><p>Roa</p></div></label>
+
+                    <label for="t21" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Amandita</h4><p>Omar Courtz</p></div></label>
+                    <label for="t22" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>BEBE REMIX</h4><p>Omar Courtz</p></div></label>
+                    <label for="t23" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Paola</h4><p>Omar Courtz</p></div></label>
+                    <label for="t24" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>En Su Nota</h4><p>Omar Courtz</p></div></label>
+                    <label for="t25" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Desorientao</h4><p>Omar Courtz</p></div></label>
+                    <label for="t26" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Baby Schai</h4><p>Omar Courtz</p></div></label>
+                    <label for="t27" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Los Dueños de la Calle</h4><p>Omar Courtz</p></div></label>
+                    <label for="t28" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Rápido</h4><p>Omar Courtz</p></div></label>
+                    <label for="t29" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Booty Call</h4><p>Omar Courtz</p></div></label>
+                    <label for="t30" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Instinto</h4><p>Omar Courtz</p></div></label>
+                </div>
+            </div>
+
+            <div class="panel-content list-favorites">
+                <h3>Mis Favoritas 💖 (20)</h3>
+                <div class="scrollable-container">
+                    <label for="tf1" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Caile (Fav Version)</h4><p>Luar La L</p></div></label>
+                    <label for="tf2" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Loba (Fav Version)</h4><p>Luar La L</p></div></label>
+                    <label for="tf3" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Jet Privado (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf4" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Amandita (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf5" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>La Carta (Fav)</h4><p>Luar La L</p></div></label>
+                    <label for="tf6" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Señales (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf7" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Paola (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf8" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Side B (Fav)</h4><p>Luar La L</p></div></label>
+                    <label for="tf9" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Uva (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf10" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Desorientao (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf11" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Teléfono (Fav)</h4><p>Luar La L</p></div></label>
+                    <label for="tf12" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Check (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf13" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Rápido (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf14" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Ganga (Fav)</h4><p>Luar La L</p></div></label>
+                    <label for="tf15" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>París (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf16" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Instinto (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf17" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27349b1ca2ec4a876a382c7104e"><div><h4>Sigo Invicto (Fav)</h4><p>Luar La L</p></div></label>
+                    <label for="tf18" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>Dior (Fav)</h4><p>Roa</p></div></label>
+                    <label for="tf19" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27389819ee1b829da24828f731c"><div><h4>Booty Call (Fav)</h4><p>Omar Courtz</p></div></label>
+                    <label for="tf20" class="track-row"><img src="https://i.scdn.co/image/ab67616d0000b27346f04772186c5f7e6ca99d55"><div><h4>VIP (Fav)</h4><p>Roa</p></div></label>
+                </div>
+            </div>
+
+            <div class="panel-content search-engine">
+                <h3>Buscador Inteligente</h3>
+                <div class="search-field">
+                    <input type="text" placeholder="Escribe un artista o track...">
+                    <button class="search-trigger">🔍</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+/* VARIABLES GLOBALES - PREDOMINIO DE ROSA CON DETALLES LILA Y AZUL CLARO */
+:root {
+    --bg-universe: #07030d;
+    --bg-glass-pink: rgba(36, 12, 32, 0.6);
+    --neon-rose: #ff1493;    /* Rosa Neón Predominante */
+    --neon-lila: #bd00ff;    /* Lila Complementario */
+    --neon-cyan: #00f0ff;    /* Azul Claro */
+    --text-white: #ffffff;
+    --text-pink-muted: #d9a3cc;
+
+    --neon-glow-pink: 0 0 15px rgba(255, 20, 147, 0.6);
+    --neon-glow-cyan: 0 0 15px rgba(0, 240, 255, 0.6);
+    --neon-glow-lila: 0 0 20px rgba(189, 0, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-universe);
+    background-image: radial-gradient(circle at 50% 15%, #2a0820 0%, var(--bg-universe) 75%);
+    color: var(--text-white);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* LAYOUT GENERAL GRID */
+.app-container {
+    display: grid;
+    grid-template-columns: 240px 1fr 340px;
+    grid-template-rows: 75px 1fr;
+    grid-template-areas: 
+        "header header header"
+        "sidebarleft workspace sidebarright";
+    height: 100vh;
+    width: 100vw;
+}
+
+/* HEADER SUPERIOR */
+.app-header {
+    grid-area: header;
+    background: linear-gradient(to right, rgba(7,3,13,0.95), var(--bg-glass-pink));
+    border-bottom: 2px solid var(--neon-rose);
+    box-shadow: 0 1px 25px rgba(255,20,147,0.3);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    z-index: 10;
+}
+
+.app-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-white);
+    text-shadow: var(--neon-glow-pink);
+}
+
+/* MENÚ IZQUIERDO */
+.sidebar-left {
+    grid-area: sidebarleft;
+    background: rgba(18, 5, 15, 0.75);
+    border-right: 1px solid rgba(255, 20, 147, 0.15);
+    padding: 2rem 1.2rem;
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--neon-rose);
+    text-shadow: var(--neon-glow-pink);
+    margin-bottom: 3.5rem;
+    text-align: center;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.nav-btn {
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: rgba(255, 20, 147, 0.03);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-pink-muted);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-btn:hover {
+    color: var(--text-white);
+    border-color: var(--neon-lila);
+    box-shadow: inset 0 0 10px rgba(189,0,255,0.2), var(--neon-glow-lila);
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   CONMUTACIÓN DE PANELES SIN JS (Muestra listas e ilumina botones)
+   ========================================================================== */
+.panel-content { display: none; }
+
+#tab-canciones:checked ~ .app-container .list-normal { display: flex; }
+#tab-canciones:checked ~ .app-container .btn-canciones { color: var(--text-white); border-color: var(--neon-rose); box-shadow: var(--neon-glow-pink); background: rgba(255, 20, 147, 0.1); }
+
+#tab-fav:checked ~ .app-container .list-favorites { display: flex; }
+#tab-fav:checked ~ .app-container .btn-fav { color: var(--text-white); border-color: var(--neon-cyan); box-shadow: var(--neon-glow-cyan); background: rgba(0, 240, 255, 0.1); }
+
+#tab-buscar:checked ~ .app-container .search-engine { display: flex; }
+#tab-buscar:checked ~ .app-container .btn-buscar { color: var(--text-white); border-color: var(--neon-lila); box-shadow: var(--neon-glow-lila); background: rgba(189, 0, 255, 0.1); }
+
+
+/* WORKSPACE CENTRAL */
+.main-workspace {
+    grid-area: workspace;
+    position: relative;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   EL CUADRO REPRODUCTOR (Centro de atención de la app)
+   ========================================================================== */
+.player-wrapper { display: contents; } /* Para no romper el árbol del selector */
+
+.player-box {
+    width: 390px;
+    background: linear-gradient(145deg, rgba(40,10,32,0.95) 0%, rgba(12,5,16,0.98) 100%);
+    border: 2px solid var(--neon-rose);
+    border-radius: 32px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: var(--neon-glow-pink), 0 20px 45px rgba(0,0,0,0.7);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 5;
+}
+
+.minimize-arrow {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--neon-cyan);
+    transition: transform 0.3s, text-shadow 0.3s;
+}
+.minimize-arrow:hover { transform: scale(1.3); text-shadow: var(--neon-glow-cyan); }
+
+.cover-art {
+    width: 230px;
+    height: 230px;
+    margin: 0 auto 1.5rem;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--neon-lila);
+    box-shadow: var(--neon-glow-lila);
+    position: relative;
+    background-color: #000;
+}
+
+.img-track {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none; /* Se activa mediante el radio button de la cancion elegida */
+}
+
+/* Animación pulsante ambiente para la carátula */
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 15px rgba(255,20,147,0.5); border-color: var(--neon-rose); }
+    50% { box-shadow: 0 0 30px rgba(0,240,255,0.7); border-color: var(--neon-cyan); }
+    100% { box-shadow: 0 0 15px rgba(255,20,147,0.5); border-color: var(--neon-rose); }
+}
+.cover-art { animation: neonPulse 5s infinite ease-in-out; }
+
+.track-meta { margin-bottom: 1.8rem; }
+.meta-title { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+.meta-artist { color: var(--neon-cyan); font-size: 0.95rem; margin-top: 0.3rem; }
+
+.playback-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.player-btn {
+    background: none;
+    border: none;
+    color: var(--text-pink-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.player-btn:hover { color: var(--neon-rose); transform: scale(1.2); text-shadow: var(--neon-glow-pink); }
+.play-main { font-size: 2.2rem; color: var(--neon-cyan); }
+.play-main:hover { color: #fff; text-shadow: var(--neon-glow-cyan); }
+
+/* ==========================================================================
+   SISTEMA DE CAMBIO DE CANCIÓN ASOCIADO A IMÁGENES Y METADATOS
+   ========================================================================== */
+/* Muestra la foto de Luar para los tracks 1 al 10 y favoritos del 1 al 2 */
+#t1:checked ~ .app-container .i-luar, #t2:checked ~ .app-container .i-luar, #t3:checked ~ .app-container .i-luar,
+#t4:checked ~ .app-container .i-luar, #t5:checked ~ .app-container .i-luar, #t6:checked ~ .app-container .i-luar,
+#t7:checked ~ .app-container .i-luar, #t8:checked ~ .app-container .i-luar, #t9:checked ~ .app-container .i-luar,
+#t10:checked ~ .app-container .i-luar, #tf1:checked ~ .app-container .i-luar, #tf2:checked ~ .app-container .i-luar,
+#tf5:checked ~ .app-container .i-luar, #tf8:checked ~ .app-container .i-luar, #tf11:checked ~ .app-container .i-luar,
+#tf14:checked ~ .app-container .i-luar, #tf17:checked ~ .app-container .i-luar { display: block; }
+
+/* Muestra la foto de Roa para los tracks 11 al 20 y favoritos asociados */
+#t11:checked ~ .app-container .i-roa, #t12:checked ~ .app-container .i-roa, #t13:checked ~ .app-container .i-roa,
+#t14:checked ~ .app-container .i-roa, #t15:checked ~ .app-container .i-roa, #t16:checked ~ .app-container .i-roa,
+#t17:checked ~ .app-container .i-roa, #t18:checked ~ .app-container .i-roa, #t19:checked ~ .app-container .i-roa,
+#t20:checked ~ .app-container .i-roa, #tf3:checked ~ .app-container .i-roa, #tf6:checked ~ .app-container .i-roa,
+#tf9:checked ~ .app-container .i-roa, #tf12:checked ~ .app-container .i-roa, #tf15:checked ~ .app-container .i-roa,
+#tf18:checked ~ .app-container .i-roa, #tf20:checked ~ .app-container .i-roa { display: block; }
+
+/* Muestra la foto de Omar Courtz para los tracks 21 al 30 y favoritos asociados */
+#t21:checked ~ .app-container .i-omar, #t22:checked ~ .app-container .i-omar, #t23:checked ~ .app-container .i-omar,
+#t24:checked ~ .app-container .i-omar, #t25:checked ~ .app-container .i-omar, #t26:checked ~ .app-container .i-omar,
+#t27:checked ~ .app-container .i-omar, #t28:checked ~ .app-container .i-omar, #t29:checked ~ .app-container .i-omar,
+#t30:checked ~ .app-container .i-omar, #tf4:checked ~ .app-container .i-omar, #tf7:checked ~ .app-container .i-omar,
+#tf10:checked ~ .app-container .i-omar, #tf13:checked ~ .app-container .i-omar, #tf16:checked ~ .app-container .i-omar,
+#tf19:checked ~ .app-container .i-omar { display: block; }
+
+/* Inyección de Títulos mediante selectores condicionales CSS */
+#t1:checked ~ .app-container .meta-title::after  { content: "Caile"; }
+#t1:checked ~ .app-container .meta-artist::after { content: " • Luar La L"; }
+#t11:checked ~ .app-container .meta-title::after { content: "Jet Privado"; }
+#t11:checked ~ .app-container .meta-artist::after { content: " • Roa"; }
+#t21:checked ~ .app-container .meta-title::after { content: "Amandita"; }
+#t21:checked ~ .app-container .meta-artist::after { content: " • Omar Courtz"; }
+#tf1:checked ~ .app-container .meta-title::after  { content: "Caile (Fav Version)"; }
+#tf1:checked ~ .app-container .meta-artist::after { content: " • Luar La L"; }
+
+/* ==========================================================================
+   MINIMIZAR EL REPRODUCTOR ABAJO Y ORGANIZAR ARTISTAS EN FILAS ORDENADAS
+   ========================================================================== */
+.artists-section {
+    width: 100%;
+    max-width: 900px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+}
+
+.section-title-neon {
+    font-size: 1.3rem;
+    color: var(--neon-rose);
+    text-shadow: var(--neon-glow-pink);
+    margin-bottom: 1.5rem;
+}
+
+/* El Grid que contiene a los artistas de forma ordenada */
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+}
+
+.artist-card {
+    background: rgba(255, 20, 147, 0.03);
+    border: 1px solid rgba(189, 0, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+}
+.artist-card:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: var(--neon-glow-cyan);
+    transform: translateY(-5px);
+}
+.artist-card img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--neon-rose);
+    box-shadow: var(--neon-glow-pink);
+    margin-bottom: 0.8rem;
+}
+.artist-card p { font-size: 0.9rem; font-weight: 600; color: #fff; }
+
+/* DETONADORES CUANDO EL CHECKBOX DE MINIMIZAR ESTÁ ACTIVO (:checked) */
+#ctrl-minimize:checked ~ .app-container .player-box {
+    top: auto;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 95%;
+    max-width: 1100px;
+    padding: 0.8rem 2.5rem;
+    border-radius: 20px;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--neon-glow-cyan);
+}
+
+#ctrl-minimize:checked ~ .app-container .player-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#ctrl-minimize:checked ~ .app-container .minimize-arrow {
+    transform: rotate(180deg);
+    top: 22px;
+}
+
+#ctrl-minimize:checked ~ .app-container .cover-art {
+    width: 55px;
+    height: 55px;
+    margin: 0;
+    border-radius: 10px;
+}
+
+#ctrl-minimize:checked ~ .app-container .track-meta {
+    text-align: left;
+    margin: 0 0 0 1.5rem;
+    flex: 1;
+}
+#ctrl-minimize:checked ~ .app-container .meta-artist { margin: 0; }
+#ctrl-minimize:checked ~ .app-container .playback-controls { gap: 1.5rem; }
+
+/* AL MINIMIZAR: Se inyecta la visibilidad a la sección ordenada de artistas */
+#ctrl-minimize:checked ~ .app-container .artists-section {
+    opacity: 1;
+    transform: translateY(-60px) scale(1);
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   PANEL LATERAL DERECHO (Scrollbars y Filas de Canciones)
+   ========================================================================== */
+.sidebar-right {
+    grid-area: sidebarright;
+    background: rgba(18, 5, 15, 0.75);
+    border-left: 1px solid rgba(255, 20, 147, 0.15);
+    padding: 1.5rem;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+.panel-content {
+    flex-direction: column;
+    height: 100%;
+}
+.sidebar-right h3 {
+    font-size: 1.1rem;
+    color: var(--neon-rose);
+    text-shadow: var(--neon-glow-pink);
+    margin-bottom: 1.2rem;
+}
+
+.scrollable-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-y: auto;
+    padding-right: 6px;
+    height: calc(100vh - 170px);
+}
+
+/* Scroll Custom Estilo Neón */
+.scrollable-container::-webkit-scrollbar { width: 5px; }
+.scrollable-container::-webkit-scrollbar-track { background: transparent; }
+.scrollable-container::-webkit-scrollbar-thumb { background: var(--neon-rose); border-radius: 10px; }
+
+.track-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.25s;
+}
+.track-row:hover {
+    background: rgba(255,20,147,0.06);
+    border-color: var(--neon-cyan);
+    box-shadow: inset 0 0 10px rgba(0,240,255,0.1);
+}
+.track-row img {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.track-row h4 { font-size: 0.9rem; font-weight: 600; color: #fff; }
+.track-row p { font-size: 0.75rem; color: var(--text-pink-muted); }
+
+/* Feedback visual de canción seleccionada activa */
+#t1:checked ~ .app-container label[for="t1"],
+#t11:checked ~ .app-container label[for="t11"],
+#t21:checked ~ .app-container label[for="t21"],
+#tf1:checked ~ .app-container label[for="tf1"] {
+    background: rgba(255, 20, 147, 0.15);
+    border-color: var(--neon-rose);
+    box-shadow: inset 0 0 8px rgba(255,20,147,0.2);
+}
+
+/* SECCIÓN DEL BUSCADOR */
+.search-field {
+    display: flex;
+    gap: 0.6rem;
+}
+.search-field input {
+    flex: 1;
+    background: #000;
+    border: 1px solid var(--neon-lila);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    color: #fff;
+    outline: none;
+}
+.search-field input:focus { border-color: var(--neon-rose); box-shadow: var(--neon-glow-pink); }
+.search-trigger {
+    background: var(--neon-rose);
+    border: none;
+    padding: 0 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
